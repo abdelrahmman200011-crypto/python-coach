@@ -1,0 +1,302 @@
+rules_version = '2';
+// ─────────────────────────────────────────────────────────────────────────────
+//  قواعد الأمان — دي اللي بتمنع الغش فعلاً (مش الكود اللي على الموبايل).
+//  ⚠️ لازم الإيميل هنا يبقى نفس COACH_EMAIL في src/config.js
+//  المبادئ:
+//   • الطالب يكتب بس الخانات اللي مسموحله بيها (كل حاجة تانية مرفوضة)
+//   • كل الأوقات المهمة من ساعة السيرفر (request.time) مش ساعة الموبايل
+//   • الأسئلة مخفية لحد ما الطالب يبدأ، والإجابات مخفية لحد ما يسلّم
+//   • بعد التسليم مفيش أي تعديل، والوقت المسموح متطبّق على السيرفر
+//   • النقط والترتيب بيكتبهم الكوتش بس
+// ─────────────────────────────────────────────────────────────────────────────
+service cloud.firestore {
+  match /databases/{db}/documents {
+
+    // ── أدوات ──
+    function signedIn() { return request.auth != null; }
+    function isCoach() {
+      return signedIn()
+        && request.auth.token.email == 'abdoxxstor@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    function me(uid) { return signedIn() && request.auth.uid == uid; }
+    function d() { return request.resource.data; }
+    function old() { return resource.data; }
+    function onlyKeys(ks) { return d().keys().hasOnly(ks); }
+    function changedOnly(ks) { return d().diff(old()).affectedKeys().hasOnly(ks); }
+    function unchanged(ks) { return !d().diff(old()).affectedKeys().hasAny(ks); }
+    function str(v, max) { return v is string && v.size() <= max; }
+    function optStr(m, k, max) { return !(k in m) || m[k] == null || str(m[k], max); }
+    function num(v) { return v is int || v is float; }
+    function optNum(m, k) { return !(k in m) || m[k] == null || num(m[k]); }
+    function exam(eid) { return get(/databases/$(db)/documents/exams/$(eid)).data; }
+    function assigned(e) {
+      return e.published == true
+        && (e.assignTo == 'all' || (e.assignTo is list && request.auth.uid in e.assignTo));
+    }
+
+    // ── المستخدمين ──
+    function userKeys() { return ['name', 'email', 'photo', 'role', 'ntfyTopic', 'notifySetup', 'createdAt', 'lastSeen', 'nameEn', 'nameEnUnlock', 'nameEnReq']; }
+    function userShape() {
+      return onlyKeys(userKeys()) && str(d().name, 80) && optStr(d(), 'photo', 600)
+        && optNum(d(), 'lastSeen') && optNum(d(), 'createdAt')
+        && (!('notifySetup' in d()) || d().notifySetup is bool)
+        && (!('nameEn' in d()) || (d().nameEn is string && d().nameEn.matches("[A-Za-z][A-Za-z .'-]{1,58}[A-Za-z.]")))
+        && (!('nameEnUnlock' in d()) || d().nameEnUnlock is bool)
+        && optStr(d(), 'nameEnReq', 300);
+    }
+    // 🎓 اسم الشهادة بالإنجليزي: الطالب بيكتبه مرة واحدة بس.
+    // لو غلط: يبعت طلب (nameEnReq) ← الكوتش يوافق (nameEnUnlock = true) ← الطالب يعدّل مرة كمان والسماح يتقفل تاني
+    function nameEnOk() {
+      return !('nameEn' in d().diff(old()).affectedKeys())
+        || ((!('nameEn' in old()) || old().get('nameEnUnlock', false) == true)
+            && d().get('nameEnUnlock', false) == false && d().get('nameEnReq', null) == null);
+    }
+    function unlockOk() {
+      // الطالب ميقدرش يفتح السماح لنفسه — يقدر بس يقفله
+      return !('nameEnUnlock' in d().diff(old()).affectedKeys()) || d().get('nameEnUnlock', false) == false;
+    }
+    match /users/{uid} {
+      allow read: if isCoach() || me(uid);
+      allow create: if me(uid) && userShape()
+        && d().role == (isCoach() ? 'coach' : 'student')
+        && d().email == request.auth.token.email
+        && d().ntfyTopic is string && d().ntfyTopic.matches('pycoach-[a-z0-9]{10,40}')
+        && d().get('nameEnUnlock', false) == false;
+      allow update: if (me(uid) && userShape()
+          && changedOnly(['name', 'photo', 'notifySetup', 'lastSeen', 'nameEn', 'nameEnUnlock', 'nameEnReq'])
+          && nameEnOk() && unlockOk())
+        || (isCoach() && userShape() && changedOnly(['nameEnUnlock', 'nameEnReq']));
+      allow delete: if isCoach();
+    }
+
+    // ── إعدادات عامة (قناة إشعارات الكوتش) ──
+    match /settings/{id} {
+      allow read: if signedIn();
+      allow write: if isCoach();
+    }
+
+    // ── الاختبارات: بيانات عامة بس (من غير أسئلة) ──
+    match /exams/{eid} {
+      allow read: if isCoach() || (signedIn() && resource.data.published == true);
+      allow write: if isCoach();
+    }
+    // الأسئلة: الطالب يشوفها بس بعد ما يبدأ الاختبار
+    match /questions/{eid} {
+      allow read: if isCoach()
+        || (signedIn() && exists(/databases/$(db)/documents/submissions/$(eid + '_' + request.auth.uid)));
+      allow write: if isCoach();
+    }
+    // الإجابات الصح: الطالب يشوفها بس بعد ما يسلّم
+    match /keys/{eid} {
+      allow read: if isCoach()
+        || (signedIn() && get(/databases/$(db)/documents/submissions/$(eid + '_' + request.auth.uid)).data.status == 'submitted');
+      allow write: if isCoach();
+    }
+
+    // ── حلول الطلاب ──
+    function subKeys() {
+      return ['examId', 'uid', 'kind', 'status', 'startedAt', 'serverStartedAt', 'lastActivity', 'currentQ',
+              'answers', 'codeResults', 'timePerQ', 'tabSwitches', 'submittedAt', 'serverSubmittedAt',
+              'autoSubmitted', 'note'];
+    }
+    function subShape() {
+      return onlyKeys(subKeys())
+        && (!('answers' in d()) || (d().answers is map && d().answers.size() <= 300))
+        && (!('codeResults' in d()) || (d().codeResults is map && d().codeResults.size() <= 60))
+        && (!('timePerQ' in d()) || (d().timePerQ is map && d().timePerQ.size() <= 300))
+        && optStr(d(), 'note', 2000)
+        && optNum(d(), 'startedAt') && optNum(d(), 'submittedAt') && optNum(d(), 'lastActivity') && optNum(d(), 'currentQ');
+    }
+    // جوه الوقت المسموح (محسوب من وقت السيرفر اللي بدأ فيه + ٣ دقايق مهلة للتسليم)
+    function withinTime() {
+      let lim = exam(old().examId).get('timeLimitMin', 0);
+      return lim == 0 || request.time < old().serverStartedAt + duration.value(int(lim * 60) + 180, 's');
+    }
+    match /submissions/{sid} {
+      // get: يقدر يسأل على حله حتى لو لسه مش موجود
+      allow get: if isCoach() || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
+      allow list: if isCoach() || (signedIn() && resource.data.uid == request.auth.uid);
+
+      allow create: if signedIn()
+        && d().uid == request.auth.uid
+        && sid == d().examId + '_' + request.auth.uid
+        && subShape()
+        && assigned(exam(d().examId))
+        && (
+          // تاسك: بيتسجل "خلصت" مرة واحدة
+          (exam(d().examId).get('kind', 'exam') == 'task'
+            && d().status == 'submitted' && d().serverSubmittedAt == request.time)
+          ||
+          // اختبار: بيبدأ فاضي ووقته من السيرفر
+          (exam(d().examId).get('kind', 'exam') != 'task'
+            && d().status == 'in_progress' && d().serverStartedAt == request.time
+            && d().get('answers', {}).size() == 0 && d().get('tabSwitches', 0) == 0
+            && !('serverSubmittedAt' in d()))
+        );
+
+      allow update: if isCoach() || (signedIn()
+        && old().uid == request.auth.uid
+        && old().status == 'in_progress'
+        && subShape()
+        && unchanged(['examId', 'uid', 'kind', 'startedAt', 'serverStartedAt'])
+        && d().status in ['in_progress', 'submitted']
+        && d().tabSwitches is int && d().tabSwitches >= old().get('tabSwitches', 0)
+        && (d().status == 'in_progress' || d().serverSubmittedAt == request.time)
+        && (
+          withinTime()
+          // بعد الوقت: مسموح بس يقفل الاختبار من غير ما يغيّر أي إجابة
+          || (d().status == 'submitted'
+              && changedOnly(['status', 'submittedAt', 'serverSubmittedAt', 'autoSubmitted', 'lastActivity']))
+        ));
+
+      allow delete: if isCoach();
+    }
+
+    // ── البودكاست ──
+    match /episodes/{id} {
+      allow read: if signedIn();
+      allow write: if isCoach();
+    }
+    // تقدّم الاستماع — مايتعلّمش «خلص» غير لو اتسمع فعلاً
+    function listenKeys() {
+      return ['episodeId', 'uid', 'position', 'duration', 'listened', 'updatedAt', 'serverUpdatedAt',
+              'completed', 'completedAt', 'serverCompletedAt'];
+    }
+    function listenShape() {
+      return onlyKeys(listenKeys())
+        && num(d().listened) && d().listened >= 0 && d().listened <= d().duration + 5
+        && num(d().position) && d().position >= 0 && d().position <= d().duration + 5
+        && d().serverUpdatedAt == request.time && optNum(d(), 'updatedAt');
+    }
+    match /listens/{lid} {
+      allow get: if isCoach() || (signedIn() && (resource == null || resource.data.uid == request.auth.uid));
+      allow list: if isCoach() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn()
+        && d().uid == request.auth.uid
+        && lid == d().episodeId + '_' + request.auth.uid
+        && listenShape()
+        && d().duration == get(/databases/$(db)/documents/episodes/$(d().episodeId)).data.duration
+        && d().listened <= 45
+        && !('completed' in d());
+      allow update: if signedIn()
+        && old().uid == request.auth.uid
+        && listenShape()
+        && unchanged(['episodeId', 'uid', 'duration'])
+        // مايقدرش يسمع أسرع من ٢ مرة الوقت اللي فات فعلاً (+٢٠ ثانية سماح)
+        && d().listened >= old().listened
+        && d().listened <= old().listened
+             + (request.time.toMillis() - old().serverUpdatedAt.toMillis()) / 1000 * 2.1 + 20
+        && (
+          (old().get('completed', false) == true && unchanged(['completed', 'completedAt', 'serverCompletedAt']))
+          || (old().get('completed', false) != true
+              && (!('completed' in d())
+                  || (d().completed == true && d().listened >= d().duration * 0.9
+                      && d().serverCompletedAt == request.time)))
+        );
+      allow delete: if isCoach();
+    }
+
+    // ── البوستات ──
+    match /posts/{id} {
+      allow read: if signedIn();
+      allow write: if isCoach();
+    }
+    match /postImages/{id} {
+      allow read: if signedIn();
+      allow write: if isCoach() && request.resource.data.data is string
+        && request.resource.data.data.matches('data:image/jpeg;base64,.*');
+      allow delete: if isCoach();
+    }
+    match /likes/{lid} {
+      allow read: if signedIn();
+      allow create: if signedIn()
+        && onlyKeys(['postId', 'uid', 'name', 'at'])
+        && d().uid == request.auth.uid
+        && lid == d().postId + '_' + request.auth.uid
+        && str(d().name, 80) && num(d().at)
+        && exists(/databases/$(db)/documents/posts/$(d().postId));
+      allow delete: if isCoach() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // ── كشكول الأخطاء (تدريب شخصي، مالوش نقط) ──
+    // ألعاب الطالب: الأسرار، تحدّى تايكو، غرفة الهروب — شخصي ومالوش نقط في الترتيب
+    match /games/{uid} {
+      allow read: if isCoach() || me(uid);
+      allow write: if me(uid) && d().uid == uid && onlyKeys(['uid', 'secrets', 'bugs', 'escape', 'daily'])
+        && (!('secrets' in d()) || (d().secrets is map && d().secrets.size() <= 30))
+        && (!('bugs' in d()) || (d().bugs is map && d().bugs.size() <= 100))
+        && (!('escape' in d()) || (d().escape is map && d().escape.size() <= 100))
+        && (!('daily' in d()) || (d().daily is map && d().daily.keys().hasOnly(['last', 'streak', 'best', 'done'])
+            && str(d().daily.get('last', ''), 12) && d().daily.get('streak', 0) is int && d().daily.get('best', 0) is int
+            && d().daily.get('done', {}) is map && d().daily.get('done', {}).size() <= 120));
+    }
+
+    // ── «ابعت الكود للكوتش»: الطالب يبعت ملفات الملعب، والكوتش بس اللي يرد ──
+    function shareShape() {
+      return onlyKeys(['uid', 'name', 'files', 'stdin', 'error', 'note', 'at', 'serverAt'])
+        && str(d().name, 80) && num(d().at) && d().serverAt == request.time
+        && d().files is map && d().files.size() >= 1 && d().files.size() <= 8
+        && str(d().files['main.py'], 20000)
+        && optStr(d(), 'stdin', 2000) && optStr(d(), 'error', 2000) && optStr(d(), 'note', 500);
+    }
+    match /shares/{id} {
+      allow get, list: if isCoach() || (signedIn() && resource.data.uid == request.auth.uid);
+      allow create: if signedIn() && d().uid == request.auth.uid && shareShape();
+      allow update: if (isCoach() && changedOnly(['reply', 'replyAt', 'seen', 'replySeen'])
+          && optStr(d(), 'reply', 2000))
+        || (signedIn() && old().uid == request.auth.uid && changedOnly(['replySeen']) && d().replySeen == true);
+      allow delete: if isCoach() || (signedIn() && resource.data.uid == request.auth.uid);
+    }
+
+    // تحديات تايكو اللي الكوتش بيكتبها: الطالب يشوف المنشور بس
+    match /challenges/{id} {
+      allow read: if isCoach() || (signedIn() && resource.data.published == true);
+      allow write: if isCoach();
+    }
+    // 🧯 سجل الأخطاء: أي حد مسجّل يكتب خطأ باسمه (شكل محدد)، والكوتش بس اللي يقرا ويمسح
+    match /errors/{id} {
+      allow create: if signedIn() && d().uid == request.auth.uid
+        && onlyKeys(['uid', 'name', 'kind', 'msg', 'stack', 'extra', 'route', 'ua', 'build', 'at'])
+        && str(d().name, 80) && str(d().kind, 20) && str(d().msg, 300) && str(d().stack, 1800)
+        && str(d().extra, 1000) && str(d().route, 120) && str(d().ua, 200) && str(d().build, 40) && num(d().at);
+      allow read, delete: if isCoach();
+    }
+    // 🚪 غرف هروب الكوتش (زي التحديات: الطالب يشوف المنشور بس)
+    match /rooms/{id} {
+      allow read: if isCoach() || (signedIn() && resource.data.published == true);
+      allow write: if isCoach();
+    }
+
+    match /mastery/{uid} {
+      allow read: if isCoach() || me(uid);
+      allow write: if me(uid) && onlyKeys(['uid', 'items', 'review']) && d().uid == uid
+        && d().items is map && d().items.size() <= 2000
+        // عدّاد «مراجعة النهارده» (شخصي ومالوش نقط)
+        && (!('review' in d()) || (d().review is map && d().review.keys().hasOnly(['lastDay', 'streak'])
+            && str(d().review.get('lastDay', ''), 12) && (!('streak' in d().review) || d().review.streak is int)));
+    }
+
+    // ── متابعة الكوتش (مين اتفكّر/اتعامل معاه) والتذكيرات اللي اتبعتت — للكوتش بس ──
+    match /followups/{uid} {
+      allow read, write: if isCoach();
+    }
+    match /reminders/{eid} {
+      allow read, write: if isCoach();
+    }
+
+    // ── مساعد الأسئلة: مفتاح Gemini وإعداداته وتقاريره — للكوتش بس (ولا قراية ولا كتابة لأي حد تاني) ──
+    match /agent/{id} {
+      allow read, write: if isCoach();
+    }
+    match /agentJobs/{id} {
+      allow read, write: if isCoach();
+    }
+
+    // ── الترتيب: الكوتش بس اللي بيكتبه ──
+    match /leaderboard/{uid} {
+      allow read: if signedIn();
+      allow write: if isCoach();
+    }
+  }
+}

@@ -1,0 +1,22 @@
+// منهج بايثون بالترتيب — المساعد بيقترح كل يوم الدرس الجاي منه (الكوتش يقدر يعلّم على اللي خلص)
+export const CURRICULUM = [
+  { id: 'intro', title: 'مقدمة بايثون و print', topics: 'تشغيل الكود، print، التعليقات، الأخطاء الأولى' },
+  { id: 'variables', title: 'المتغيرات', topics: 'قواعد التسمية، الإسناد، Dynamic Typing، الذاكرة والـ id' },
+  { id: 'datatypes', title: 'أنواع البيانات', topics: 'int، float، str، bool، None، type()، التحويل بين الأنواع (casting)' },
+  { id: 'operators', title: 'العمليات (Operators)', topics: 'الحسابية، // و %، المقارنة، المنطقية and/or/not، الأولويات' },
+  { id: 'strings', title: 'النصوص (Strings)', topics: 'indexing، slicing، دوال النصوص، f-strings، immutability' },
+  { id: 'input', title: 'الإدخال والإخراج', topics: 'input()، تحويل المدخلات، تنسيق الطباعة، sep و end' },
+  { id: 'conditions', title: 'الشروط', topics: 'if / elif / else، الشروط المتداخلة، truthy و falsy' },
+  { id: 'loops', title: 'التكرار (Loops)', topics: 'for، range، while، break، continue، else مع اللوب' },
+  { id: 'lists', title: 'القوائم (Lists)', topics: 'إنشاء، indexing، slicing، append/insert/remove/pop، sort، list comprehension' },
+  { id: 'tuples-sets', title: 'Tuples و Sets', topics: 'الفرق بينهم، unpacking، عمليات الـ sets' },
+  { id: 'dicts', title: 'القواميس (Dictionaries)', topics: 'keys/values/items، get، التعديل، اللف على dict، dict comprehension' },
+  { id: 'functions', title: 'الدوال (Functions)', topics: 'def، parameters، return، default args، *args و **kwargs، scope' },
+  { id: 'lambda', title: 'lambda و map/filter', topics: 'lambda، map، filter، sorted بـ key، zip، enumerate' },
+  { id: 'errors', title: 'التعامل مع الأخطاء', topics: 'try / except / else / finally، أنواع الـ Exceptions، raise' },
+  { id: 'files', title: 'الملفات', topics: 'open، read/write، with، modes' },
+  { id: 'modules', title: 'المكتبات (Modules)', topics: 'import، from import، math، random، datetime' },
+  { id: 'classes', title: 'الكلاسات (OOP)', topics: 'class، __init__، self، attributes، methods' },
+  { id: 'oop2', title: 'OOP متقدم', topics: '__str__، class vs instance attributes، encapsulation، @property' },
+  { id: 'inheritance', title: 'الوراثة', topics: 'inheritance، super()، override، isinstance، polymorphism' },
+];

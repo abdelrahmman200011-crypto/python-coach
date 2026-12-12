@@ -1,0 +1,767 @@
+{
+ "title": "اختبار بايثون الشامل: من الأساسيات للوراثة",
+ "description": "50 سؤال اختيار من متعدد على كل اللي خدناه: المتغيرات، العمليات، النصوص، القوائم، القواميس، الشروط، التكرار، الدوال، الكلاسات والوراثة. اقرا الكود كويس قبل ما تختار. بالتوفيق 💪",
+ "timeLimitMin": 90,
+ "questions": [
+  {
+   "id": "q01",
+   "type": "mcq",
+   "topic": "المتغيرات وأنواع البيانات",
+   "text": "نوع القيمة `3.0` في بايثون إيه؟",
+   "options": [
+    "int",
+    "float",
+    "str",
+    "bool"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q02",
+   "type": "mcq",
+   "topic": "المتغيرات وأنواع البيانات",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "x = 5\ny = \"5\"\nprint(x * 2, y * 2)",
+   "options": [
+    "10 10",
+    "55 55",
+    "Error",
+    "10 55"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q03",
+   "type": "mcq",
+   "topic": "المتغيرات وأنواع البيانات",
+   "text": "أنهي اسم متغير من دول **مش** مسموح بيه في بايثون؟",
+   "options": [
+    "2nd_place",
+    "totalSum",
+    "my_var",
+    "_count"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q04",
+   "type": "mcq",
+   "topic": "المتغيرات وأنواع البيانات",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "a = int(\"7\") + float(\"2.5\")\nprint(a, type(a).__name__)",
+   "options": [
+    "72.5 str",
+    "Error",
+    "9.5 float",
+    "9.5 int"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q05",
+   "type": "mcq",
+   "topic": "المتغيرات وأنواع البيانات",
+   "text": "قيمة `bool(\"False\")` إيه؟",
+   "options": [
+    "None",
+    "Error",
+    "True",
+    "False"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q06",
+   "type": "mcq",
+   "topic": "العمليات الحسابية والمنطقية",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "print(17 // 5, 17 % 5, 2 ** 3)",
+   "options": [
+    "3 2 8",
+    "3.4 2 6",
+    "3 2 6",
+    "4 2 8"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q07",
+   "type": "mcq",
+   "topic": "العمليات الحسابية والمنطقية",
+   "text": "ناتج `10 / 4` في بايثون 3 إيه؟",
+   "options": [
+    "2.0",
+    "3",
+    "2",
+    "2.5"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q08",
+   "type": "mcq",
+   "topic": "العمليات الحسابية والمنطقية",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "print(not (3 > 2 and 5 < 4))",
+   "options": [
+    "Error",
+    "True",
+    "False",
+    "None"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q09",
+   "type": "mcq",
+   "topic": "العمليات الحسابية والمنطقية",
+   "text": "قيمة `x` في الآخر كام؟",
+   "code": "x = 5\nx += 3\nx *= 2",
+   "options": [
+    "16",
+    "11",
+    "10",
+    "13"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q10",
+   "type": "mcq",
+   "topic": "النصوص Strings",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "s = \"Python\"\nprint(s[0], s[-1], s[1:4])",
+   "options": [
+    "y n yth",
+    "P o yth",
+    "P n yth",
+    "P n Pyt"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q11",
+   "type": "mcq",
+   "topic": "النصوص Strings",
+   "text": "ناتج `\"hello\".upper()` إيه؟",
+   "options": [
+    "hELLO",
+    "HELLO",
+    "Hello",
+    "hello"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q12",
+   "type": "mcq",
+   "topic": "النصوص Strings",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "name = \"Ali\"\nage = 20\nprint(f\"{name} is {age + 1} years old\")",
+   "options": [
+    "Ali is 20 years old",
+    "{name} is {age + 1} years old",
+    "Ali is 201 years old",
+    "Ali is 21 years old"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q13",
+   "type": "mcq",
+   "topic": "النصوص Strings",
+   "text": "لو `s = \"cat\"` وكتبت `s[0] = \"b\"`، إيه اللي هيحصل؟",
+   "options": [
+    "s هتبقى \"bat\"",
+    "هيطلع TypeError لأن النصوص immutable",
+    "هيتضاف b في أول النص",
+    "مش هيحصل أي حاجة"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q14",
+   "type": "mcq",
+   "topic": "النصوص Strings",
+   "text": "أنهي دالة صح بترجع عدد الحروف المتحركة (a, e, i, o, u) في النص، سواء كابيتال أو سمول؟",
+   "options": [
+    "def count_vowels(text):\n    return sum(1 for c in text if c in \"aeiou\")",
+    "def count_vowels(text):\n    count = 0\n    for c in text.lower():\n        if c in \"aeiou\":\n            count += 1\n        return count",
+    "def count_vowels(text):\n    return len(text.lower() in \"aeiou\")",
+    "def count_vowels(text):\n    return sum(1 for c in text.lower() if c in \"aeiou\")"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q15",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "nums = [1, 2, 3]\nnums.append(4)\nnums.insert(0, 0)\nprint(nums)",
+   "options": [
+    "[0, 1, 2, 3, 4]",
+    "[1, 2, 3, 4, 0]",
+    "[0, 1, 2, 3]",
+    "[1, 0, 2, 3, 4]"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q16",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "ناتج `len([1, [2, 3], 4])` كام؟",
+   "options": [
+    "2",
+    "5",
+    "3",
+    "4"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q17",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+   "options": [
+    "[4, 1, 2, 3]",
+    "Error",
+    "[1, 2, 3, 4]",
+    "[1, 2, 3]"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q18",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "أنهي جملة صح عن الـ tuple؟",
+   "options": [
+    "مش بتتغير بعد ما تتعمل (immutable)",
+    "لازم كل عناصرها تكون من نفس النوع",
+    "بتتكتب بأقواس مربعة []",
+    "تقدر تعدّل عناصرها بعد ما تتعمل"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q19",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "nums = [5, 3, 8, 1]\nnums.sort()\nprint(nums[::-1])",
+   "options": [
+    "[1, 3, 5, 8]",
+    "[1, 8, 3, 5]",
+    "[5, 3, 8, 1]",
+    "[8, 5, 3, 1]"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q20",
+   "type": "mcq",
+   "topic": "القوائم Lists و Tuples",
+   "text": "أنهي دالة صح بترجع تاني أكبر رقم **مختلف** في الليستة؟",
+   "options": [
+    "def second_largest(nums):\n    return sorted(set(nums))[1]",
+    "def second_largest(nums):\n    return sorted(set(nums))[-2]",
+    "def second_largest(nums):\n    return sorted(nums)[-2]",
+    "def second_largest(nums):\n    return max(nums) - 1"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q21",
+   "type": "mcq",
+   "topic": "القواميس Dict و Sets",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "student = {\"name\": \"Omar\", \"grade\": 90}\nstudent[\"grade\"] = 95\nstudent[\"city\"] = \"Cairo\"\nprint(len(student), student[\"grade\"])",
+   "options": [
+    "3 95",
+    "2 95",
+    "3 90",
+    "2 90"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q22",
+   "type": "mcq",
+   "topic": "القواميس Dict و Sets",
+   "text": "لو المفتاح `\"x\"` مش موجود في القاموس `d`، `d.get(\"x\", 0)` هترجع إيه؟",
+   "options": [
+    "KeyError",
+    "None",
+    "0",
+    "\"x\""
+   ],
+   "points": 1
+  },
+  {
+   "id": "q23",
+   "type": "mcq",
+   "topic": "القواميس Dict و Sets",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "s = {1, 2, 2, 3, 3, 3}\nprint(len(s))",
+   "options": [
+    "1",
+    "3",
+    "6",
+    "4"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q24",
+   "type": "mcq",
+   "topic": "القواميس Dict و Sets",
+   "text": "ناتج `{1, 2, 3} & {2, 3, 4}` إيه؟",
+   "options": [
+    "{1, 4}",
+    "{1}",
+    "{1, 2, 3, 4}",
+    "{2, 3}"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q25",
+   "type": "mcq",
+   "topic": "القواميس Dict و Sets",
+   "text": "أنهي دالة صح بترجع dict فيه كل كلمة وعدد مرات تكرارها؟",
+   "options": [
+    "def word_count(text):\n    return len(text.split())",
+    "def word_count(text):\n    counts = {}\n    for w in text.split():\n        counts[w] = counts.get(w, 0) + 1\n    return counts",
+    "def word_count(text):\n    counts = {}\n    for w in text.split():\n        counts[w] += 1\n    return counts",
+    "def word_count(text):\n    counts = {}\n    for w in text.split():\n        counts[w] = 1\n    return counts"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q26",
+   "type": "mcq",
+   "topic": "الشروط",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "x = 15\nif x > 20:\n    print(\"big\")\nelif x > 10:\n    print(\"medium\")\nelse:\n    print(\"small\")",
+   "options": [
+    "big",
+    "small",
+    "medium\nsmall",
+    "medium"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q27",
+   "type": "mcq",
+   "topic": "الشروط",
+   "text": "أنهي شرط بيتأكد إن الرقم `n` زوجي؟",
+   "options": [
+    "n % 2 == 0",
+    "n // 2 == 0",
+    "n % 2 == 1",
+    "n / 2 == 0"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q28",
+   "type": "mcq",
+   "topic": "الشروط",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "age = 17\nstatus = \"adult\" if age >= 18 else \"minor\"\nprint(status)",
+   "options": [
+    "True",
+    "Error",
+    "minor",
+    "adult"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q29",
+   "type": "mcq",
+   "topic": "الشروط",
+   "text": "أنهي دالة صح؟ `grade(score)` ترجع \"A\" لـ 90 وأكتر، \"B\" من 80، \"C\" من 70، وغير كده \"F\".",
+   "options": [
+    "def grade(score):\n    if score > 90:\n        return \"A\"\n    elif score > 80:\n        return \"B\"\n    elif score > 70:\n        return \"C\"\n    return \"F\"",
+    "def grade(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"",
+    "def grade(score):\n    if score >= 90:\n        return \"A\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 70:\n        return \"C\"\n    return \"F\"",
+    "def grade(score):\n    if score >= 70:\n        return \"C\"\n    elif score >= 80:\n        return \"B\"\n    elif score >= 90:\n        return \"A\"\n    return \"F\""
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q30",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "for i in range(1, 10, 3):\n    print(i, end=\" \")",
+   "options": [
+    "1 4 7",
+    "1 4 7 10",
+    "1 2 3",
+    "0 3 6 9"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q31",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "الكود ده هيطبع `Hi` كام مرة؟",
+   "code": "i = 0\nwhile i < 5:\n    print(\"Hi\")\n    i += 2",
+   "options": [
+    "5",
+    "هيفضل يطبع على طول",
+    "2",
+    "3"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q32",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "total = 0\nfor n in [1, 2, 3, 4, 5]:\n    if n == 4:\n        break\n    total += n\nprint(total)",
+   "options": [
+    "3",
+    "6",
+    "10",
+    "15"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q33",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "for n in range(5):\n    if n % 2 == 0:\n        continue\n    print(n)",
+   "options": [
+    "1\n3",
+    "0\n2\n4",
+    "1\n3\n5",
+    "0\n1\n2\n3\n4"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q34",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "ناتج `[x * 2 for x in range(4)]` إيه؟",
+   "options": [
+    "[0, 1, 2, 3]",
+    "[0, 2, 4, 6, 8]",
+    "[0, 2, 4, 6]",
+    "[2, 4, 6, 8]"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q35",
+   "type": "mcq",
+   "topic": "التكرار Loops",
+   "text": "أنهي دالة صح لـ `fizzbuzz(n)`؟ ترجع ليستة من 1 لـ n: مضاعفات 3 = \"Fizz\"، مضاعفات 5 = \"Buzz\"، الاتنين = \"FizzBuzz\"، وغير كده الرقم.",
+   "options": [
+    "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(str(i))\n    return result",
+    "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(i)\n    return result",
+    "def fizzbuzz(n):\n    result = []\n    for i in range(1, n + 1):\n        if i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        elif i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        else:\n            result.append(i)\n    return result",
+    "def fizzbuzz(n):\n    result = []\n    for i in range(n):\n        if i % 15 == 0:\n            result.append(\"FizzBuzz\")\n        elif i % 3 == 0:\n            result.append(\"Fizz\")\n        elif i % 5 == 0:\n            result.append(\"Buzz\")\n        else:\n            result.append(i)\n    return result"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q36",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "def greet(name, msg=\"Hello\"):\n    return f\"{msg}, {name}!\"\n\nprint(greet(\"Sara\"))\nprint(greet(\"Sara\", \"Hi\"))",
+   "options": [
+    "Hello, Sara!\nHello, Sara!",
+    "Hi, Sara!\nHi, Sara!",
+    "Error",
+    "Hello, Sara!\nHi, Sara!"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q37",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "الدالة لو مافيهاش `return` بترجع إيه؟",
+   "options": [
+    "0",
+    "None",
+    "\"\"",
+    "بيطلع Error"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q38",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "def add_all(*nums):\n    return sum(nums)\n\nprint(add_all(1, 2, 3, 4))",
+   "options": [
+    "(1, 2, 3, 4)",
+    "4",
+    "Error",
+    "10"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q39",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "x = 10\ndef change():\n    x = 5\n    return x\n\nprint(change(), x)",
+   "options": [
+    "5 10",
+    "5 5",
+    "10 10",
+    "10 5"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q40",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "ناتج `square(4)` كام؟",
+   "code": "square = lambda n: n ** 2",
+   "options": [
+    "Error",
+    "8",
+    "16",
+    "4"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q41",
+   "type": "mcq",
+   "topic": "الدوال Functions",
+   "text": "أنهي دالة صح؟ `is_palindrome(text)` ترجع True لو الكلام بيتقري زي ما هو من الناحيتين (تجاهل المسافات وحالة الحروف).",
+   "options": [
+    "def is_palindrome(text):\n    t = text.lower()\n    return t == t[::-1]",
+    "def is_palindrome(text):\n    return text == reversed(text)",
+    "def is_palindrome(text):\n    t = text.replace(\" \", \"\").lower()\n    return t == t[::-1]",
+    "def is_palindrome(text):\n    t = text.replace(\" \", \"\")\n    return t == t[::-1]"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q42",
+   "type": "mcq",
+   "topic": "الكلاسات Classes",
+   "text": "وظيفة `__init__` في الكلاس إيه؟",
+   "options": [
+    "بتشتغل أوتوماتيك لما تعمل object جديد عشان تجهّز بياناته",
+    "بتطبع الـ object",
+    "بتعمل نسخة من الكلاس",
+    "بتمسح الـ object"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q43",
+   "type": "mcq",
+   "topic": "الكلاسات Classes",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "class Car:\n    def __init__(self, brand, speed=0):\n        self.brand = brand\n        self.speed = speed\n\n    def accelerate(self, amount):\n        self.speed += amount\n\nc = Car(\"BMW\")\nc.accelerate(30)\nc.accelerate(20)\nprint(c.brand, c.speed)",
+   "options": [
+    "BMW 20",
+    "BMW 30",
+    "BMW 0",
+    "BMW 50"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q44",
+   "type": "mcq",
+   "topic": "الكلاسات Classes",
+   "text": "أنهي جملة صح عن `self`؟",
+   "options": [
+    "كلمة محجوزة في بايثون ولازم تتكتب كده بالظبط",
+    "اسم متعارف عليه لأول parameter في الـ method، وبيشاور على الـ object نفسه",
+    "اسم الكلاس نفسه",
+    "متغير global بيتشاف في كل البرنامج"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q45",
+   "type": "mcq",
+   "topic": "الكلاسات Classes",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "class Counter:\n    count = 0\n    def __init__(self):\n        Counter.count += 1\n\na = Counter()\nb = Counter()\nc = Counter()\nprint(Counter.count)",
+   "options": [
+    "3",
+    "1",
+    "0",
+    "Error"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q46",
+   "type": "mcq",
+   "topic": "الكلاسات Classes",
+   "text": "في كلاس `BankAccount`، أنهي `withdraw` صح؟ (لو الرصيد مش كفاية ترجع False ومتسحبش، غير كده تسحب وترجع True)",
+   "options": [
+    "def withdraw(self, amount):\n    if amount > self.balance:\n        return False\n    self.balance -= amount",
+    "def withdraw(amount):\n    if amount > self.balance:\n        return False\n    self.balance -= amount\n    return True",
+    "def withdraw(self, amount):\n    if amount > self.balance:\n        return False\n    self.balance -= amount\n    return True",
+    "def withdraw(self, amount):\n    self.balance -= amount\n    if self.balance < 0:\n        return False\n    return True"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q47",
+   "type": "mcq",
+   "topic": "الوراثة Inheritance",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "class Animal:\n    def speak(self):\n        return \"...\"\n\nclass Dog(Animal):\n    def speak(self):\n        return \"Woof\"\n\nclass Cat(Animal):\n    pass\n\nprint(Dog().speak(), Cat().speak())",
+   "options": [
+    "Error",
+    "Woof ...",
+    "Woof Woof",
+    "... ..."
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q48",
+   "type": "mcq",
+   "topic": "الوراثة Inheritance",
+   "text": "`super().__init__(name)` جوه كلاس ابن بتعمل إيه؟",
+   "options": [
+    "بتمسح الكلاس الأب",
+    "بتمنع الوراثة",
+    "بتعمل كلاس جديد",
+    "بتنادي `__init__` بتاعة الكلاس الأب عشان يجهّز الجزء بتاعه"
+   ],
+   "points": 1
+  },
+  {
+   "id": "q49",
+   "type": "mcq",
+   "topic": "الوراثة Inheritance",
+   "text": "إيه اللي هيتطبع لما الكود ده يشتغل؟",
+   "code": "class Person:\n    def __init__(self, name):\n        self.name = name\n\nclass Student(Person):\n    def __init__(self, name, grade):\n        super().__init__(name)\n        self.grade = grade\n\ns = Student(\"Mona\", 3)\nprint(s.name, s.grade, isinstance(s, Person))",
+   "options": [
+    "Error",
+    "Mona 3 True",
+    "Mona 3 False",
+    "None 3 True"
+   ],
+   "mono": true,
+   "points": 1
+  },
+  {
+   "id": "q50",
+   "type": "mcq",
+   "topic": "الوراثة Inheritance",
+   "text": "الكلاس `Shape` فيه `area()` بترجع 0. أنهي كود صح لكلاس `Circle(radius)` بيورث من `Shape` ويحسب المساحة (π = 3.14)؟",
+   "options": [
+    "class Circle:\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2",
+    "class Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area():\n        return 3.14 * self.radius ** 2",
+    "class Circle(Shape):\n    def __init__(self, radius):\n        radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2",
+    "class Circle(Shape):\n    def __init__(self, radius):\n        self.radius = radius\n\n    def area(self):\n        return 3.14 * self.radius ** 2"
+   ],
+   "mono": true,
+   "points": 1
+  }
+ ],
+ "key": {
+  "q01": 1,
+  "q02": 3,
+  "q03": 0,
+  "q04": 2,
+  "q05": 2,
+  "q06": 0,
+  "q07": 3,
+  "q08": 1,
+  "q09": 0,
+  "q10": 2,
+  "q11": 1,
+  "q12": 3,
+  "q13": 1,
+  "q14": 3,
+  "q15": 0,
+  "q16": 2,
+  "q17": 2,
+  "q18": 0,
+  "q19": 3,
+  "q20": 1,
+  "q21": 0,
+  "q22": 2,
+  "q23": 1,
+  "q24": 3,
+  "q25": 1,
+  "q26": 3,
+  "q27": 0,
+  "q28": 2,
+  "q29": 2,
+  "q30": 0,
+  "q31": 3,
+  "q32": 1,
+  "q33": 0,
+  "q34": 2,
+  "q35": 1,
+  "q36": 3,
+  "q37": 1,
+  "q38": 3,
+  "q39": 0,
+  "q40": 2,
+  "q41": 2,
+  "q42": 0,
+  "q43": 3,
+  "q44": 1,
+  "q45": 0,
+  "q46": 2,
+  "q47": 1,
+  "q48": 3,
+  "q49": 1,
+  "q50": 3
+ },
+ "solutions": {}
+}

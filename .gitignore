@@ -1,0 +1,13 @@
+node_modules
+dist
+.firebase
+*.log
+.firebaserc
+.claude/
+.env
+.env.local
+__pycache__/
+
+# exam files with answers (kept local so students cannot see them)
+exams/
+tools/*exam*.py

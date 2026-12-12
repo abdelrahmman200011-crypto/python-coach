@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, minimum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Tyko Academy" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="theme-color" content="#0B0B0F" />
+    <meta name="description" content="تاسكات واختبارات بايثون بين الكوتش والتيم" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/tyko-icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/tyko-apple-180.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Sora:wght@600;800&family=Cairo:wght@700;800;900&family=Permanent+Marker&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+    <title>أكاديمية تايكو · Tyko Academy</title>
+  </head>
+  <body>
+    <div id="root"><div class="boot" aria-label="Tyko Academy">
+      <style>
+        .boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#0B0B0F;font-family:Sora,system-ui,sans-serif}
+        .boot svg{width:96px;height:96px;filter:drop-shadow(0 0 14px rgba(124,255,79,.55));animation:bootp 1.6s ease-in-out infinite}
+        .boot b{font-weight:800;font-size:26px;letter-spacing:2px;background:linear-gradient(90deg,#7CFF4F,#19C6A3);-webkit-background-clip:text;background-clip:text;color:transparent}
+        .boot small{display:block;margin-top:6px;font:600 11px monospace;letter-spacing:7px;color:#2FF5D0;text-align:center}
+        .boot i{width:120px;height:3px;border-radius:3px;background:rgba(124,255,79,.15);overflow:hidden;position:relative}
+        .boot i:after{content:"";position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,#7CFF4F,transparent);animation:bootl 1.1s ease-in-out infinite}
+        @keyframes bootp{50%{transform:translateY(-6px)}}
+        @keyframes bootl{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+      </style>
+      <svg viewBox="0 0 200 200"><path d="M44 74 L30 18 L80 48 Z" fill="#0b0b0f" stroke="#19C6A3" stroke-width="5" stroke-linejoin="round"/><path d="M156 74 L170 18 L120 48 Z" fill="#0b0b0f" stroke="#19C6A3" stroke-width="5" stroke-linejoin="round"/><path d="M100 14 C128 22 172 52 176 112 C179 160 146 190 100 190 C54 190 21 160 24 112 C28 52 72 22 100 14 Z" fill="#14171e" stroke="#7CFF4F" stroke-width="5"/><path d="M100 58 C138 58 160 86 160 120 C160 154 134 174 100 174 C66 174 40 154 40 120 C40 86 62 58 100 58 Z" fill="#050608"/><ellipse cx="76" cy="116" rx="13" ry="17" fill="#2FF5D0"/><path d="M112 108 L134 116 L112 124" stroke="#2FF5D0" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M91 147 Q100 155 109 147" stroke="#2FF5D0" stroke-width="4" fill="none" stroke-linecap="round"/></svg>
+      <div><b>TYKO</b><small>ACADEMY</small></div>
+      <i></i>
+    </div></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
